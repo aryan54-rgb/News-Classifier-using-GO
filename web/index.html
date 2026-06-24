@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITE — News Intelligence Taxonomy Engine</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⬡</span>
+          <div>
+            <span class="logo-title">NITE</span>
+            <span class="logo-sub">News Intelligence Taxonomy Engine</span>
+          </div>
+        </div>
+        <div class="header-badge">v1.0 MVP</div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Input Card -->
+      <div class="card input-card">
+        <div class="card-label">Article URL</div>
+        <div class="input-row">
+          <input
+            id="urlInput"
+            type="url"
+            class="url-input"
+            placeholder="https://example.com/news/article..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="classifyBtn" class="classify-btn">
+            <span class="btn-text">Classify</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+        <div id="errorBanner" class="error-banner hidden"></div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="card loading-card hidden">
+        <div class="loading-inner">
+          <div class="spinner"></div>
+          <div class="loading-steps">
+            <div class="loading-step active" id="step1">① Fetching article...</div>
+            <div class="loading-step" id="step2">② Extracting content...</div>
+            <div class="loading-step" id="step3">③ Running taxonomy classification...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="results" class="hidden">
+        <!-- Article Header -->
+        <div class="card result-header-card">
+          <div class="result-source" id="resultSource"></div>
+          <h2 class="result-title" id="resultTitle"></h2>
+          <p class="result-summary" id="resultSummary"></p>
+          <div class="confidence-row">
+            <span class="confidence-label">Classification confidence</span>
+            <div class="confidence-bar-outer">
+              <div class="confidence-bar-inner" id="confidenceBar"></div>
+            </div>
+            <span class="confidence-value" id="confidenceValue"></span>
+          </div>
+        </div>
+
+        <!-- Taxonomy Grid -->
+        <div class="taxonomy-grid">
+          <!-- Themes -->
+          <div class="card taxonomy-card">
+            <div class="taxonomy-label">
+              <span class="taxonomy-icon">◈</span> Themes
+            </div>
+            <div class="tag-group" id="themeTags"></div>
+          </div>
+
+          <!-- Genre & Event Type -->
+          <div class="card taxonomy-card">
+            <div class="taxonomy-label">
+              <span class="taxonomy-icon">◈</span> Genre
+            </div>
+            <div class="tag-group" id="genreTag"></div>
+            <div class="taxonomy-label" style="margin-top: 1.2rem;">
+              <span class="taxonomy-icon">◈</span> Event Type
+            </div>
+            <div class="tag-group" id="eventTypeTag"></div>
+          </div>
+
+          <!-- Outcomes -->
+          <div class="card taxonomy-card">
+            <div class="taxonomy-label">
+              <span class="taxonomy-icon">◈</span> Outcomes
+            </div>
+            <div class="tag-group" id="outcomeTags"></div>
+          </div>
+        </div>
+
+        <!-- Stakeholders -->
+        <div class="card taxonomy-card" id="stakeholdersCard">
+          <div class="taxonomy-label">
+            <span class="taxonomy-icon">◈</span> Stakeholders
+          </div>
+          <div class="stakeholders-grid" id="stakeholdersList"></div>
+        </div>
+
+        <!-- Geography -->
+        <div class="card taxonomy-card" id="geographyCard">
+          <div class="taxonomy-label">
+            <span class="taxonomy-icon">◈</span> Geography
+          </div>
+          <div class="tag-group" id="geographyTags"></div>
+        </div>
+
+        <!-- Raw JSON -->
+        <div class="card raw-card">
+          <div class="raw-header">
+            <div class="taxonomy-label" style="margin-bottom:0">
+              <span class="taxonomy-icon">{ }</span> Raw JSON
+            </div>
+            <button class="copy-btn" id="copyBtn">Copy</button>
+          </div>
+          <pre class="raw-json" id="rawJson"></pre>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Powered by <strong>OpenRouter</strong> · Article extraction via <strong>go-readability</strong>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
